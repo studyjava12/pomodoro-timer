@@ -1,0 +1,244 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: transparent;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  user-select: none;
+  -webkit-app-region: drag;
+}
+
+.container {
+  width: 340px;
+  height: 520px;
+  background: #1a1a2e;
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 28px 24px 20px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Title bar */
+.title-bar {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  -webkit-app-region: no-drag;
+}
+
+.title-bar .title {
+  color: #a0a0b8;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+
+.title-bar .controls {
+  display: flex;
+  gap: 8px;
+}
+
+.title-btn {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.title-btn:hover {
+  opacity: 0.8;
+}
+
+.btn-minimize { background: #f1c40f; }
+.btn-close    { background: #e74c3c; }
+
+/* Mode tabs */
+.mode-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 24px;
+  -webkit-app-region: no-drag;
+}
+
+.mode-tab {
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: transparent;
+  color: #888;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+
+.mode-tab:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #ccc;
+}
+
+.mode-tab.active {
+  background: #e94560;
+  border-color: #e94560;
+  color: #fff;
+}
+
+/* Timer circle */
+.timer-circle {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  margin-bottom: 20px;
+  -webkit-app-region: no-drag;
+}
+
+.timer-circle svg {
+  transform: rotate(-90deg);
+}
+
+.circle-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.06);
+  stroke-width: 8;
+}
+
+.circle-progress {
+  fill: none;
+  stroke-width: 8;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.3s linear;
+}
+
+.circle-progress.work  { stroke: #e94560; }
+.circle-progress.break { stroke: #2ecc71; }
+
+.timer-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.timer-text .time {
+  font-size: 48px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.timer-text .status-label {
+  font-size: 11px;
+  color: #888;
+  margin-top: 4px;
+  letter-spacing: 1px;
+}
+
+/* Session counter */
+.session-count {
+  font-size: 11px;
+  color: #666;
+  margin-bottom: 16px;
+  letter-spacing: 1px;
+}
+
+.session-count span {
+  color: #e94560;
+  font-weight: 600;
+}
+
+/* Controls */
+.controls-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+  -webkit-app-region: no-drag;
+}
+
+.btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.btn:active {
+  transform: scale(0.93);
+}
+
+.btn-primary {
+  width: 120px;
+  height: 48px;
+  border-radius: 24px;
+  background: #e94560;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.btn-primary:hover {
+  background: #d63852;
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.07);
+  color: #aaa;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.13);
+  color: #ddd;
+}
+
+.btn-secondary svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+/* Always-on-top toggle */
+.pin-row {
+  margin-top: auto;
+  -webkit-app-region: no-drag;
+}
+
+.pin-btn {
+  background: none;
+  border: none;
+  color: #555;
+  font-size: 11px;
+  cursor: pointer;
+  padding: 4px 10px;
+  border-radius: 8px;
+  transition: all 0.2s;
+  letter-spacing: 1px;
+}
+
+.pin-btn:hover {
+  color: #999;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.pin-btn.pinned {
+  color: #e94560;
+}
